@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- The Windows 10 SDK target gives us Windows.Media.Control (SMTC) through C#/WinRT. -->
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- Lets the project build (not run) on macOS/Linux too. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <!-- WPF reads per-monitor DPI awareness from app.manifest; the WinForms analyzer doesn't know that. -->
+    <NoWarn>$(NoWarn);WFAC010</NoWarn>
+    <RootNamespace>WinNotch</RootNamespace>
+    <AssemblyName>WinNotch</AssemblyName>
+    <ApplicationIcon>Assets\WinNotch.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <StartupObject>WinNotch.Program</StartupObject>
+    <Version>1.0.0</Version>
+    <Product>WinNotch</Product>
+    <Description>A living, music-reactive notch for Windows.</Description>
+    <Copyright>MIT License</Copyright>
+  </PropertyGroup>
+
+  <!-- Settings applied when publishing a single-file exe (see README). -->
+  <PropertyGroup Condition="'$(PublishSingleFile)' == 'true'">
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\WinNotch.ico" />
+  </ItemGroup>
+
+</Project>
