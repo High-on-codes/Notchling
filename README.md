@@ -7,32 +7,34 @@ A little black island at the top of your screen that vibes to whatever you're pl
 
 <p align="center"><img src="docs/preview.svg" alt="WinNotch states: at rest, music wings, hover player" width="820"></p>
 
-## ⬇️ Install in 30 seconds
+## ⬇️ Download and run
 
-**On your Windows PC:**
+1. **[Download WinNotch.exe](https://github.com/High-on-codes/WinNotch/releases/latest/download/WinNotch.exe)** (about 80 MB, a single file with nothing to install).
+2. If your browser says the file *isn't commonly downloaded* or *may be dangerous*, choose **Keep**
+   (in Chrome or Edge: open the downloads list, click **⋯**, then **Keep**).
+3. Double-click **WinNotch.exe**. Windows will show a blue **"Windows protected your PC"** box.
+   **Click "More info"**, then click **"Run anyway"**:
 
-1. Press the **Windows key**, type **`powershell`** and press **Enter**. A blue or black window opens.
-2. Copy this line (hover it and click the copy button on the right):
+   <img src="docs/smartscreen.svg" alt="Windows protected your PC: click More info, then Run anyway" width="640">
 
-   ```powershell
-   irm https://raw.githubusercontent.com/High-on-codes/WinNotch/main/install.ps1 | iex
-   ```
+4. The notch appears at the top of your screen and a tray icon shows up. Play some music! 🎶
 
-3. **Right-click** inside the PowerShell window to paste it, then press **Enter**.
-4. Wait about a minute while it downloads. The notch appears at the top of your screen. Play some music! 🎶
-
-That's it. It installs just for you (no admin rights needed), adds **WinNotch** to the Start menu, and
-skips the browser's "this file may be dangerous" warnings. To **update**, run the same line again.
-Curious what it does first? [Read the script](install.ps1); it's about 40 lines.
+> **Why the warning?** WinNotch is a new, free app that isn't signed with a paid certificate, so
+> Windows doesn't recognise it yet. It's open source: everything it does is in this repo, and it
+> never sends anything over the internet. You only need to click through once.
 
 <details>
-<summary><b>Prefer a normal download?</b></summary>
+<summary><b>Install with one line instead (no warnings)</b></summary>
 
-Grab **`WinNotch.exe`** from the [latest release](https://github.com/High-on-codes/WinNotch/releases/latest)
-and double-click it. It's a single file with nothing to install.
+Press the **Windows key**, type **`powershell`**, press **Enter**, then paste this line
+(right-click pastes) and press **Enter**:
 
-Because the app is new and unsigned, your browser may say the file "isn't commonly downloaded". Choose
-**Keep**, and when Windows shows "Windows protected your PC", click **More info → Run anyway**.
+```powershell
+irm https://raw.githubusercontent.com/High-on-codes/WinNotch/main/install.ps1 | iex
+```
+
+It downloads the latest version into `%LOCALAPPDATA%\WinNotch`, adds it to the Start menu and starts
+it. Run it again any time to update. [Read the script](install.ps1) first if you like; it's about 40 lines.
 </details>
 
 <details>
