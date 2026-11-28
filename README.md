@@ -33,8 +33,9 @@ shows up in the Windows volume flyout), it **listens to the actual audio** and g
 Grab `WinNotch.exe` from the [Releases](../../releases) page. It's a single self-contained file, so
 there's nothing to install: just run it. A tray icon appears in the notification area.
 
-> Windows SmartScreen may warn about an unsigned app the first time. Click **More info → Run anyway**,
-> or build it yourself from source (below).
+> Until signed builds are available (see the [Code signing policy](#code-signing-policy)), Windows
+> SmartScreen may warn the first time you run it. Click **More info → Run anyway**, or build it
+> yourself from source (below).
 
 ## Build and run from source
 
@@ -96,6 +97,19 @@ records, saves or sends audio, and it makes no network requests at all.
   *Preferences → Interface → Windows Media Transport Controls*.
 - **Spotify's seek and volume.** Seeking works when the app reports it as allowed, and volume is the
   system master volume.
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+- Committers and reviewers: [High-on-codes](https://github.com/High-on-codes)
+- Approvers: [High-on-codes](https://github.com/High-on-codes)
+
+Every release is built from this repository's source by GitHub Actions on GitHub-hosted runners.
+Each signing request is approved by hand.
+
+**Privacy policy:** This program will not transfer any information to other networked systems
+unless specifically requested by the user or the person installing or operating it.
 
 ## Credits
 
