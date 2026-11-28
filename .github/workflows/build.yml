@@ -25,6 +25,14 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
+      - name: Check install script parses
+        shell: pwsh
+        run: |
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile("$PWD/install.ps1", [ref]$null, [ref]$errors) | Out-Null
+          if ($errors.Count) { $errors | ForEach-Object { Write-Error $_.ToString() }; exit 1 }
+          powershell -NoProfile -Command "`$e=`$null; [System.Management.Automation.Language.Parser]::ParseFile('$PWD/install.ps1',[ref]`$null,[ref]`$e) | Out-Null; if (`$e.Count) { exit 1 }"
+
       - name: Work out version
         id: version
         shell: bash

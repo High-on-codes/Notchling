@@ -28,9 +28,24 @@ shows up in the Windows volume flyout), it **listens to the actual audio** and g
 - Windows 10 (version 2004 / build 19041) or later, or Windows 11, x64
 - To build: the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
 
+## Install (recommended, no warnings)
+
+Open **PowerShell** (press Start, type `powershell`, hit Enter), paste this and press Enter:
+
+```powershell
+irm https://raw.githubusercontent.com/High-on-codes/WinNotch/main/install.ps1 | iex
+```
+
+It downloads the latest release into `%LOCALAPPDATA%\WinNotch`, adds a Start Menu shortcut and starts
+it. It doesn't need admin rights, and the browser's "dangerous file" prompts never appear. Run the
+same line again to update. You can read [the script](install.ps1) first; it's about 40 lines.
+
+To uninstall: untick **Open at Login**, quit WinNotch from the tray, then delete
+`%LOCALAPPDATA%\WinNotch` and the WinNotch Start Menu shortcut.
+
 ## Download
 
-Grab `WinNotch.exe` from the [Releases](../../releases) page. It's a single self-contained file, so
+Prefer clicking? Grab `WinNotch.exe` from the [Releases](../../releases) page. It's a single self-contained file, so
 there's nothing to install: just run it. A tray icon appears in the notification area.
 
 > Until signed builds are available (see the [Code signing policy](#code-signing-policy)), Windows
