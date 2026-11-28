@@ -7,6 +7,42 @@ A little black island at the top of your screen that vibes to whatever you're pl
 
 <p align="center"><img src="docs/preview.svg" alt="WinNotch states: at rest, music wings, hover player" width="820"></p>
 
+## ⬇️ Install in 30 seconds
+
+**On your Windows PC:**
+
+1. Press the **Windows key**, type **`powershell`** and press **Enter**. A blue or black window opens.
+2. Copy this line (hover it and click the copy button on the right):
+
+   ```powershell
+   irm https://raw.githubusercontent.com/High-on-codes/WinNotch/main/install.ps1 | iex
+   ```
+
+3. **Right-click** inside the PowerShell window to paste it, then press **Enter**.
+4. Wait about a minute while it downloads. The notch appears at the top of your screen. Play some music! 🎶
+
+That's it. It installs just for you (no admin rights needed), adds **WinNotch** to the Start menu, and
+skips the browser's "this file may be dangerous" warnings. To **update**, run the same line again.
+Curious what it does first? [Read the script](install.ps1); it's about 40 lines.
+
+<details>
+<summary><b>Prefer a normal download?</b></summary>
+
+Grab **`WinNotch.exe`** from the [latest release](https://github.com/High-on-codes/WinNotch/releases/latest)
+and double-click it. It's a single file with nothing to install.
+
+Because the app is new and unsigned, your browser may say the file "isn't commonly downloaded". Choose
+**Keep**, and when Windows shows "Windows protected your PC", click **More info → Run anyway**.
+</details>
+
+<details>
+<summary><b>Uninstall</b></summary>
+
+Right-click the WinNotch tray icon, untick **Open at Login** if it's on, and click **Quit WinNotch**.
+Then delete the folder `%LOCALAPPDATA%\WinNotch` (paste that into the File Explorer address bar) and
+the WinNotch shortcut in the Start menu.
+</details>
+
 WinNotch sits at the top-center of your screen as a small black pill with two softly glowing eyes.
 When music plays (Spotify, YouTube or any site in your browser, the Media Player app, anything that
 shows up in the Windows volume flyout), it **listens to the actual audio** and grooves along:
@@ -28,34 +64,10 @@ shows up in the Windows volume flyout), it **listens to the actual audio** and g
 - Windows 10 (version 2004 / build 19041) or later, or Windows 11, x64
 - To build: the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
 
-## Install (recommended, no warnings)
-
-Open **PowerShell** (press Start, type `powershell`, hit Enter), paste this and press Enter:
-
-```powershell
-irm https://raw.githubusercontent.com/High-on-codes/WinNotch/main/install.ps1 | iex
-```
-
-It downloads the latest release into `%LOCALAPPDATA%\WinNotch`, adds a Start Menu shortcut and starts
-it. It doesn't need admin rights, and the browser's "dangerous file" prompts never appear. Run the
-same line again to update. You can read [the script](install.ps1) first; it's about 40 lines.
-
-To uninstall: untick **Open at Login**, quit WinNotch from the tray, then delete
-`%LOCALAPPDATA%\WinNotch` and the WinNotch Start Menu shortcut.
-
-## Download
-
-Prefer clicking? Grab `WinNotch.exe` from the [Releases](../../releases) page. It's a single self-contained file, so
-there's nothing to install: just run it. A tray icon appears in the notification area.
-
-> Until signed builds are available (see the [Code signing policy](#code-signing-policy)), Windows
-> SmartScreen may warn the first time you run it. Click **More info → Run anyway**, or build it
-> yourself from source (below).
-
 ## Build and run from source
 
 ```bash
-git clone <this-repo-url> WinNotch
+git clone https://github.com/High-on-codes/WinNotch.git
 cd WinNotch
 dotnet build -c Release
 dotnet run --project src/WinNotch -c Release

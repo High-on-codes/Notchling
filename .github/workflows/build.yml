@@ -86,7 +86,4 @@ jobs:
         with:
           files: ${{ steps.pick.outputs.path }}
           generate_release_notes: true
-          body: |
-            **Download `WinNotch.exe` below and run it.** There's nothing to install.
-
-            See the [Code signing policy](https://github.com/${{ github.repository }}#code-signing-policy).
+          body_path: .github/release-notes.md
