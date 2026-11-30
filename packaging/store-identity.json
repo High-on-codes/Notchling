@@ -1,6 +1,8 @@
 {
-  "_comment": "Copy these three values from Partner Center → Apps and games → Notchling → Product management → Product identity. The placeholders below build fine but the Store will reject the package until they match.",
-  "name": "PLACEHOLDER.Notchling",
-  "publisher": "CN=PLACEHOLDER-PUBLISHER",
-  "publisherDisplayName": "PLACEHOLDER"
+  "_comment": "From Partner Center → Apps and games → Notchling → Product management → Product identity. The identity name keeps the originally reserved product name (WindNotch); the name people see comes from the manifest's DisplayName, which must be one of the product's reserved names.",
+  "name": "TheGhost021.WindNotch",
+  "publisher": "CN=AADEB3CE-F94D-48B2-B9AC-D2E3D79EB8FE",
+  "publisherDisplayName": "The_Ghost021",
+  "packageFamilyName": "TheGhost021.WindNotch_pk4apkzcpknhr",
+  "storeId": "9P9F5ZRDC0B7"
 }

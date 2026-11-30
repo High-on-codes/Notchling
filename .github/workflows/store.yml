@@ -69,6 +69,11 @@ jobs:
           $pkg = Get-AppxPackage -Name $id.name
           if (-not $pkg) { throw "Package did not install" }
           Write-Host "Installed $($pkg.PackageFullName)"
+          # The family name is derived from Name + Publisher, so a match proves both were typed right.
+          if ($id.packageFamilyName -and $pkg.PackageFamilyName -ne $id.packageFamilyName) {
+            throw "Package family name $($pkg.PackageFamilyName) doesn't match Partner Center's $($id.packageFamilyName)"
+          }
+          Write-Host "Package family name matches Partner Center: $($pkg.PackageFamilyName)"
 
           Start-Process "shell:AppsFolder\$($pkg.PackageFamilyName)!Notchling"
           Start-Sleep -Seconds 12
