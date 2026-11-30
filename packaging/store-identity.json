@@ -1,6 +1,6 @@
 {
-  "_comment": "Copy these three values from Partner Center → Apps and games → WinNotch → Product management → Product identity. The placeholders below build fine but the Store will reject the package until they match.",
-  "name": "PLACEHOLDER.WinNotch",
+  "_comment": "Copy these three values from Partner Center → Apps and games → Notchling → Product management → Product identity. The placeholders below build fine but the Store will reject the package until they match.",
+  "name": "PLACEHOLDER.Notchling",
   "publisher": "CN=PLACEHOLDER-PUBLISHER",
   "publisherDisplayName": "PLACEHOLDER"
 }

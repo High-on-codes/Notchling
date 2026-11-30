@@ -3,7 +3,7 @@ using System.Threading.Tasks;
 using Microsoft.Win32;
 using Windows.ApplicationModel;
 
-namespace WinNotch;
+namespace Notchling;
 
 /// <summary>
 /// "Open at Login". The Microsoft Store (MSIX) build has a package identity and must use a
@@ -12,14 +12,31 @@ namespace WinNotch;
 public static class Startup
 {
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    private const string RunValue = "WinNotch";
-    public const string TaskId = "WinNotchStartup";
+    private const string RunValue = "Notchling";
+    public const string TaskId = "NotchlingStartup";
 
     private static readonly Lazy<bool> _packaged = new(() =>
     {
         try { return Package.Current?.Id != null; }
         catch { return false; } // no package identity
     });
+
+    /// <summary>
+    /// The app used to be called WinNotch. If an old "WinNotch" login entry exists, replace it with
+    /// one for this exe, so "Open at Login" keeps working after the rename.
+    /// </summary>
+    public static void MigrateFromWinNotch()
+    {
+        if (IsPackaged) return;
+        try
+        {
+            using var key = Registry.CurrentUser.OpenSubKey(RunKey, writable: true);
+            if (key?.GetValue("WinNotch") is not string) return;
+            key.DeleteValue("WinNotch", false);
+            if (Environment.ProcessPath is string exe) key.SetValue(RunValue, $"\"{exe}\"");
+        }
+        catch { }
+    }
 
     /// <summary>True when running from the Microsoft Store / MSIX package.</summary>
     public static bool IsPackaged => _packaged.Value;
@@ -58,9 +75,9 @@ public static class Startup
             {
                 StartupTaskState.Enabled or StartupTaskState.EnabledByPolicy => null,
                 StartupTaskState.DisabledByUser =>
-                    "Windows has WinNotch turned off as a startup app. Turn it on in Settings → Apps → Startup.",
+                    "Windows has Notchling turned off as a startup app. Turn it on in Settings → Apps → Startup.",
                 StartupTaskState.DisabledByPolicy => "Your organization's policy doesn't allow startup apps.",
-                _ => "Windows didn't allow WinNotch to start at login.",
+                _ => "Windows didn't allow Notchling to start at login.",
             };
         }
         catch (Exception ex)

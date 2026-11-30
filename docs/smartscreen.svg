@@ -27,7 +27,7 @@
   <text x="484" y="66" fill="#fff" font-size="21" font-weight="600">Windows protected your PC</text>
   <text x="484" y="100" fill="#dbe9f7" font-size="12.5">Microsoft Defender SmartScreen prevented an</text>
   <text x="484" y="118" fill="#dbe9f7" font-size="12.5">unrecognized app from starting.</text>
-  <text x="484" y="150" fill="#fff" font-size="12.5">App:          WinNotch.exe</text>
+  <text x="484" y="150" fill="#fff" font-size="12.5">App:          Notchling.exe</text>
   <text x="484" y="170" fill="#fff" font-size="12.5">Publisher:   Unknown publisher</text>
   <rect x="628" y="226" width="102" height="30" fill="#fff" opacity="0.15" stroke="#fff" stroke-opacity="0.6"/>
   <text x="679" y="246" fill="#fff" font-size="13" text-anchor="middle">Run anyway</text>

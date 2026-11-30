@@ -3,7 +3,7 @@ using System.Threading;
 using NAudio.CoreAudioApi;
 using NAudio.Wave;
 
-namespace WinNotch.Audio;
+namespace Notchling.Audio;
 
 /// <summary>
 /// Listens to whatever Windows is playing (WASAPI loopback on the default output device).
@@ -78,7 +78,7 @@ public sealed class AudioCapture : IDisposable
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"WinNotch: loopback capture unavailable: {ex.Message}");
+                System.Diagnostics.Debug.WriteLine($"Notchling: loopback capture unavailable: {ex.Message}");
                 _capture = null;
             }
             // Follow the default output device (headphones plugged in, Bluetooth, etc.).

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace WinNotch.Audio;
+namespace Notchling.Audio;
 
 /// <summary>
 /// Turns raw loudness into a groove: beats (bass onsets), a tempo estimate and beat drops.

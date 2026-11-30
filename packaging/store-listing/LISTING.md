@@ -1,11 +1,11 @@
-# Microsoft Store listing for WinNotch
+# Microsoft Store listing for Notchling
 
 Copy each section into the matching field in Partner Center.
 
 ---
 
 ## Product name
-WinNotch
+Notchling
 
 ## Category
 **Music** (secondary: Personalization)
@@ -14,7 +14,7 @@ WinNotch
 A black notch with glowing eyes that vibes to your music: beats, drops, album art and controls, right at the top of your screen.
 
 ## Description
-WinNotch gives your PC a living notch.
+Notchling gives your PC a living notch.
 
 A small black pill sits at the top-center of your screen with two softly glowing eyes. Play music in Spotify, YouTube in your browser, or any media app, and it listens to the actual audio and grooves along.
 
@@ -29,7 +29,7 @@ A small black pill sits at the top-center of your screen with two softly glowing
 
 Works with anything that appears in the Windows media controls: Spotify, YouTube and other sites in Chrome, Edge or Firefox, the Media Player app, and more.
 
-Private by design: audio is analyzed in memory only, never recorded, and WinNotch makes no network connections.
+Private by design: audio is analyzed in memory only, never recorded, and Notchling makes no network connections.
 
 ## What's new in this version
 First release on the Microsoft Store.
@@ -56,13 +56,13 @@ desktop widget
 media controls
 
 ## Privacy policy URL
-https://github.com/High-on-codes/WinNotch/blob/main/PRIVACY.md
+https://github.com/High-on-codes/Notchling/blob/main/PRIVACY.md
 
 ## Website
-https://github.com/High-on-codes/WinNotch
+https://github.com/High-on-codes/Notchling
 
 ## Support contact
-https://github.com/High-on-codes/WinNotch/issues
+https://github.com/High-on-codes/Notchling/issues
 
 ## Copyright and trademark info
 © 2026 noaman. Released under the MIT License.
@@ -76,7 +76,7 @@ Minimum: Windows 10 version 2004 (build 19041) or later, x64. Speakers or headph
 
 Partner Center asks why the app uses `runFullTrust`. Paste:
 
-> WinNotch is a desktop (Win32/WPF) app packaged with MSIX. It needs full trust to show an always-on-top, click-through overlay window at the top of the screen (layered tool window with WS_EX_TRANSPARENT / WS_EX_NOACTIVATE), to read the system audio output level through WASAPI loopback for beat detection, and to show a notification-area (tray) icon. It does not access the network.
+> Notchling is a desktop (Win32/WPF) app packaged with MSIX. It needs full trust to show an always-on-top, click-through overlay window at the top of the screen (layered tool window with WS_EX_TRANSPARENT / WS_EX_NOACTIVATE), to read the system audio output level through WASAPI loopback for beat detection, and to show a notification-area (tray) icon. It does not access the network.
 
 ---
 
@@ -92,7 +92,7 @@ Free (or whatever you like). There are no in-app purchases.
 
 These have to be real screenshots from a Windows PC (1920×1080 is ideal). On your PC:
 
-1. Install WinNotch and start it.
+1. Install Notchling and start it.
 2. Right-click the tray icon → **Show Off Demo**.
 3. Press **Win + Shift + S** (or **Win + PrtScn** for full screen) at these moments:
    - **0–4 s:** the track card with the cover and title

@@ -3,11 +3,11 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
-using WinNotch.Audio;
-using WinNotch.Media;
-using WinNotch.UI;
+using Notchling.Audio;
+using Notchling.Media;
+using Notchling.UI;
 
-namespace WinNotch;
+namespace Notchling;
 
 /// <summary>
 /// "Show Off Demo": a fake 124 BPM track with a build-up and a drop, so the notch can be shown
@@ -44,7 +44,7 @@ public sealed class DemoMode
         var np = new NowPlaying
         {
             Title = "Neon Afterglow",
-            Artist = "WinNotch · Demo Mix",
+            Artist = "Notchling · Demo Mix",
             AppName = "Demo",
             IsPlaying = true,
             Duration = TimeSpan.FromSeconds(214),

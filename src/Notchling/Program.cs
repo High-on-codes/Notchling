@@ -1,11 +1,11 @@
 using System;
 using System.Threading;
-using WinNotch.Audio;
-using WinNotch.Media;
-using WinNotch.UI;
+using Notchling.Audio;
+using Notchling.Media;
+using Notchling.UI;
 using Wpf = System.Windows;
 
-namespace WinNotch;
+namespace Notchling;
 
 public static class Program
 {
@@ -13,8 +13,10 @@ public static class Program
     public static void Main()
     {
         // One notch is plenty.
-        using var mutex = new Mutex(true, @"Local\WinNotch.SingleInstance", out bool first);
+        using var mutex = new Mutex(true, @"Local\Notchling.SingleInstance", out bool first);
         if (!first) return;
+
+        Startup.MigrateFromWinNotch();
 
         var app = new Wpf.Application { ShutdownMode = Wpf.ShutdownMode.OnExplicitShutdown };
         var capture = new AudioCapture();
@@ -39,7 +41,7 @@ public static class Program
         app.DispatcherUnhandledException += (_, e) =>
         {
             // Never take the desktop down with us over a cosmetic glitch.
-            System.Diagnostics.Debug.WriteLine($"WinNotch: {e.Exception}");
+            System.Diagnostics.Debug.WriteLine($"Notchling: {e.Exception}");
             e.Handled = true;
         };
         app.Run();

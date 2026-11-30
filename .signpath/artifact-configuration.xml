@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Paste this into the WinNotch project's artifact configuration in SignPath.
+  Paste this into the Notchling project's artifact configuration in SignPath.
   GitHub's upload-artifact step delivers the exe inside a zip, so the root is <zip-file>.
 -->
 <artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
   <zip-file>
-    <pe-file path="WinNotch.exe" product-name="WinNotch">
+    <pe-file path="Notchling.exe" product-name="Notchling">
       <authenticode-sign />
     </pe-file>
   </zip-file>

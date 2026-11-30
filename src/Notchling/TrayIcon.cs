@@ -2,9 +2,9 @@ using System;
 using System.Drawing;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using WinNotch.UI;
+using Notchling.UI;
 
-namespace WinNotch;
+namespace Notchling;
 
 /// <summary>Notification-area icon: the only UI besides the notch itself.</summary>
 public sealed class TrayIcon : IDisposable
@@ -22,7 +22,7 @@ public sealed class TrayIcon : IDisposable
         _demoItem = new ToolStripMenuItem("Show Off Demo", null, (_, _) => { _demo.Toggle(); Sync(); });
         _hide = new ToolStripMenuItem("Hide Notch", null, (_, _) => ToggleHidden());
         _login = new ToolStripMenuItem("Open at Login", null, async (_, _) => await ToggleLogin());
-        var quitItem = new ToolStripMenuItem("Quit WinNotch", null, (_, _) => quit());
+        var quitItem = new ToolStripMenuItem("Quit Notchling", null, (_, _) => quit());
 
         var menu = new ContextMenuStrip { ShowImageMargin = false, RenderMode = ToolStripRenderMode.System };
         menu.Items.AddRange(new ToolStripItem[] { _demoItem, new ToolStripSeparator(), _hide, _login, new ToolStripSeparator(), quitItem });
@@ -31,7 +31,7 @@ public sealed class TrayIcon : IDisposable
         _icon = new NotifyIcon
         {
             Icon = LoadIcon(),
-            Text = "WinNotch",
+            Text = "Notchling",
             ContextMenuStrip = menu,
             Visible = true,
         };
@@ -49,7 +49,7 @@ public sealed class TrayIcon : IDisposable
     {
         bool on = !await Startup.IsEnabledAsync();
         var problem = await Startup.SetEnabledAsync(on);
-        if (problem != null) _icon.ShowBalloonTip(6000, "WinNotch", problem, ToolTipIcon.Info);
+        if (problem != null) _icon.ShowBalloonTip(6000, "Notchling", problem, ToolTipIcon.Info);
         Sync();
     }
 
@@ -64,7 +64,7 @@ public sealed class TrayIcon : IDisposable
     {
         try
         {
-            var res = System.Windows.Application.GetResourceStream(new Uri("pack://application:,,,/Assets/WinNotch.ico"));
+            var res = System.Windows.Application.GetResourceStream(new Uri("pack://application:,,,/Assets/Notchling.ico"));
             if (res != null) return new Icon(res.Stream, SystemInformation.SmallIconSize);
         }
         catch { }

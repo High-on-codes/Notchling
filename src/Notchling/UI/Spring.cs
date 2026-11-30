@@ -1,4 +1,4 @@
-namespace WinNotch.UI;
+namespace Notchling.UI;
 
 /// <summary>A critically-ish damped spring. Everything that moves in the notch rides on one.</summary>
 internal struct Spring

@@ -1,25 +1,25 @@
-<p align="center"><img src="docs/icon.png" width="96" alt="WinNotch icon"></p>
+<p align="center"><img src="docs/icon.png" width="96" alt="Notchling icon"></p>
 
-<h1 align="center">WinNotch</h1>
+<h1 align="center">Notchling</h1>
 
 <p align="center"><b>A living, music-reactive notch for Windows.</b><br>
 A little black island at the top of your screen that vibes to whatever you're playing.</p>
 
-<p align="center"><img src="docs/preview.svg" alt="WinNotch states: at rest, music wings, hover player" width="820"></p>
+<p align="center"><img src="docs/preview.svg" alt="Notchling states: at rest, music wings, hover player" width="820"></p>
 
 ## ⬇️ Download and run
 
-1. **[Download WinNotch.exe](https://github.com/High-on-codes/WinNotch/releases/latest/download/WinNotch.exe)** (about 80 MB, a single file with nothing to install).
+1. **[Download Notchling.exe](https://github.com/High-on-codes/Notchling/releases/latest/download/Notchling.exe)** (about 80 MB, a single file with nothing to install).
 2. If your browser says the file *isn't commonly downloaded* or *may be dangerous*, choose **Keep**
    (in Chrome or Edge: open the downloads list, click **⋯**, then **Keep**).
-3. Double-click **WinNotch.exe**. Windows will show a blue **"Windows protected your PC"** box.
+3. Double-click **Notchling.exe**. Windows will show a blue **"Windows protected your PC"** box.
    **Click "More info"**, then click **"Run anyway"**:
 
    <img src="docs/smartscreen.svg" alt="Windows protected your PC: click More info, then Run anyway" width="640">
 
 4. The notch appears at the top of your screen and a tray icon shows up. Play some music! 🎶
 
-> **Why the warning?** WinNotch is a new, free app that isn't signed with a paid certificate, so
+> **Why the warning?** Notchling is a new, free app that isn't signed with a paid certificate, so
 > Windows doesn't recognise it yet. It's open source: everything it does is in this repo, and it
 > never sends anything over the internet. You only need to click through once.
 
@@ -30,22 +30,22 @@ Press the **Windows key**, type **`powershell`**, press **Enter**, then paste th
 (right-click pastes) and press **Enter**:
 
 ```powershell
-irm https://raw.githubusercontent.com/High-on-codes/WinNotch/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/High-on-codes/Notchling/main/install.ps1 | iex
 ```
 
-It downloads the latest version into `%LOCALAPPDATA%\WinNotch`, adds it to the Start menu and starts
+It downloads the latest version into `%LOCALAPPDATA%\Notchling`, adds it to the Start menu and starts
 it. Run it again any time to update. [Read the script](install.ps1) first if you like; it's about 40 lines.
 </details>
 
 <details>
 <summary><b>Uninstall</b></summary>
 
-Right-click the WinNotch tray icon, untick **Open at Login** if it's on, and click **Quit WinNotch**.
-Then delete the folder `%LOCALAPPDATA%\WinNotch` (paste that into the File Explorer address bar) and
-the WinNotch shortcut in the Start menu.
+Right-click the Notchling tray icon, untick **Open at Login** if it's on, and click **Quit Notchling**.
+Then delete the folder `%LOCALAPPDATA%\Notchling` (paste that into the File Explorer address bar) and
+the Notchling shortcut in the Start menu.
 </details>
 
-WinNotch sits at the top-center of your screen as a small black pill with two softly glowing eyes.
+Notchling sits at the top-center of your screen as a small black pill with two softly glowing eyes.
 When music plays (Spotify, YouTube or any site in your browser, the Media Player app, anything that
 shows up in the Windows volume flyout), it **listens to the actual audio** and grooves along:
 
@@ -69,19 +69,19 @@ shows up in the Windows volume flyout), it **listens to the actual audio** and g
 ## Build and run from source
 
 ```bash
-git clone https://github.com/High-on-codes/WinNotch.git
-cd WinNotch
+git clone https://github.com/High-on-codes/Notchling.git
+cd Notchling
 dotnet build -c Release
-dotnet run --project src/WinNotch -c Release
+dotnet run --project src/Notchling -c Release
 ```
 
 ### Publish a single-file .exe
 
 ```bash
-dotnet publish src/WinNotch/WinNotch.csproj -c Release -r win-x64 -p:PublishSingleFile=true --self-contained -o publish
+dotnet publish src/Notchling/Notchling.csproj -c Release -r win-x64 -p:PublishSingleFile=true --self-contained -o publish
 ```
 
-This gives you `publish/WinNotch.exe` (~80 MB, with the .NET runtime included, so it runs on any
+This gives you `publish/Notchling.exe` (~80 MB, with the .NET runtime included, so it runs on any
 Windows 10/11 x64 PC without installing anything).
 
 ## Using it
@@ -96,8 +96,8 @@ Windows 10/11 x64 PC without installing anything).
 | Scroll over the notch, or drag the slider | Changes the system volume |
 | Tray → **Show Off Demo** | A simulated 124 BPM track with a build-up and a drop, no music needed |
 | Tray → **Hide Notch** (or left-click the tray icon) | Hides or shows the notch |
-| Tray → **Open at Login** | Starts WinNotch when you sign in (stored under `HKCU\…\Run`) |
-| Tray → **Quit WinNotch** | Bye 👋 |
+| Tray → **Open at Login** | Starts Notchling when you sign in (stored under `HKCU\…\Run`) |
+| Tray → **Quit Notchling** | Bye 👋 |
 
 ## How it works
 
@@ -113,7 +113,7 @@ Windows 10/11 x64 PC without installing anything).
 
 ## Privacy
 
-WinNotch reads the system audio mix only to measure loudness and frequency bands in memory. It never
+Notchling reads the system audio mix only to measure loudness and frequency bands in memory. It never
 records, saves or sends audio, and it makes no network requests at all.
 
 ## Troubleshooting
@@ -122,7 +122,7 @@ records, saves or sends audio, and it makes no network requests at all.
   output device. If your music goes to a different device (for example per-app output routing), set
   that device as the default.
 - **No track info for an app.** That app doesn't publish to the Windows media controls. If it doesn't
-  show up in the volume flyout's media panel, WinNotch can't see it either. In VLC, enable
+  show up in the volume flyout's media panel, Notchling can't see it either. In VLC, enable
   *Preferences → Interface → Windows Media Transport Controls*.
 - **Spotify's seek and volume.** Seeking works when the app reports it as allowed, and volume is the
   system master volume.
@@ -142,8 +142,9 @@ unless specifically requested by the user or the person installing or operating 
 
 ## Credits
 
-The beat, tempo and drop detection and the eye behaviour are ported from **Notchling**, a living-notch
-app for macOS.
+This is the Windows version of **Notchling**, which started as a living-notch app for macOS. The beat,
+tempo and drop detection and the eye behaviour come from the Mac version. Notchling for Windows was
+called **WinNotch** until v1.0.1. Old links redirect here, and updating replaces an old WinNotch install.
 
 ## License
 

@@ -1,7 +1,7 @@
 using System;
 using NAudio.CoreAudioApi;
 
-namespace WinNotch.Audio;
+namespace Notchling.Audio;
 
 /// <summary>Master volume of the default output device (scroll on the notch / the player's slider).</summary>
 public sealed class VolumeService

@@ -10,7 +10,7 @@
   <Identity Name="{{NAME}}" Publisher="{{PUBLISHER}}" Version="{{VERSION}}" ProcessorArchitecture="x64" />
 
   <Properties>
-    <DisplayName>WinNotch</DisplayName>
+    <DisplayName>Notchling</DisplayName>
     <PublisherDisplayName>{{PUBLISHER_DISPLAY}}</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
     <Description>A living, music-reactive notch for Windows.</Description>
@@ -25,18 +25,18 @@
   </Resources>
 
   <Applications>
-    <Application Id="WinNotch" Executable="WinNotch.exe" EntryPoint="Windows.FullTrustApplication">
+    <Application Id="Notchling" Executable="Notchling.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
-        DisplayName="WinNotch"
+        DisplayName="Notchling"
         Description="A black notch with glowing eyes that vibes to your music."
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png">
-        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" ShortName="WinNotch" />
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" ShortName="Notchling" />
       </uap:VisualElements>
       <Extensions>
-        <desktop:Extension Category="windows.startupTask" Executable="WinNotch.exe" EntryPoint="Windows.FullTrustApplication">
-          <desktop:StartupTask TaskId="WinNotchStartup" Enabled="false" DisplayName="WinNotch" />
+        <desktop:Extension Category="windows.startupTask" Executable="Notchling.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="NotchlingStartup" Enabled="false" DisplayName="Notchling" />
         </desktop:Extension>
       </Extensions>
     </Application>

@@ -14,13 +14,13 @@
     <LangVersion>latest</LangVersion>
     <!-- WPF reads per-monitor DPI awareness from app.manifest; the WinForms analyzer doesn't know that. -->
     <NoWarn>$(NoWarn);WFAC010</NoWarn>
-    <RootNamespace>WinNotch</RootNamespace>
-    <AssemblyName>WinNotch</AssemblyName>
-    <ApplicationIcon>Assets\WinNotch.ico</ApplicationIcon>
+    <RootNamespace>Notchling</RootNamespace>
+    <AssemblyName>Notchling</AssemblyName>
+    <ApplicationIcon>Assets\Notchling.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <StartupObject>WinNotch.Program</StartupObject>
+    <StartupObject>Notchling.Program</StartupObject>
     <Version>1.0.0</Version>
-    <Product>WinNotch</Product>
+    <Product>Notchling</Product>
     <Description>A living, music-reactive notch for Windows.</Description>
     <Copyright>MIT License</Copyright>
   </PropertyGroup>
@@ -37,7 +37,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="Assets\WinNotch.ico" />
+    <Resource Include="Assets\Notchling.ico" />
   </ItemGroup>
 
 </Project>

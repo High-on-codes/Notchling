@@ -3,9 +3,9 @@ using System.Diagnostics;
 using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Media;
-using WinNotch.Interop;
+using Notchling.Interop;
 
-namespace WinNotch.UI;
+namespace Notchling.UI;
 
 /// <summary>
 /// A borderless, transparent, always-on-top tool window pinned to the top-center of the primary
@@ -30,7 +30,7 @@ public sealed class NotchWindow : Window
     public NotchWindow(IslandView island)
     {
         _island = island;
-        Title = "WinNotch";
+        Title = "Notchling";
         WindowStyle = WindowStyle.None;
         AllowsTransparency = true;
         Background = Brushes.Transparent;

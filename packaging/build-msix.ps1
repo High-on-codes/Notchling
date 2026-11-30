@@ -1,9 +1,9 @@
 <#
-  Builds the Microsoft Store package (MSIX) for WinNotch.
+  Builds the Microsoft Store package (MSIX) for Notchling.
 
     pwsh packaging/build-msix.ps1 -Version 1.0.1
 
-  Output: artifacts/WinNotch_<version>_x64.msix (unsigned; the Store signs it on upload).
+  Output: artifacts/Notchling_<version>_x64.msix (unsigned; the Store signs it on upload).
   The package identity comes from packaging/store-identity.json (copy it from Partner Center).
   Needs the Windows 10/11 SDK (makeappx.exe, makepri.exe), which GitHub's windows-latest runners have.
 #>
@@ -30,8 +30,8 @@ $root = Join-Path $work "root"
 Remove-Item -Recurse -Force $work -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force $root, $OutDir | Out-Null
 
-Write-Host "Publishing WinNotch $Version (self-contained, x64)..."
-dotnet publish src/WinNotch/WinNotch.csproj -c Release -r win-x64 --self-contained `
+Write-Host "Publishing Notchling $Version (self-contained, x64)..."
+dotnet publish src/Notchling/Notchling.csproj -c Release -r win-x64 --self-contained `
     -p:PublishSingleFile=false -p:Version=$Version -o $root
 if ($LASTEXITCODE) { throw "dotnet publish failed" }
 
@@ -66,7 +66,7 @@ $priConfig = Join-Path $work "priconfig.xml"
 & $makepri new /pr $priSrc /cf $priConfig /mn (Join-Path $priSrc "AppxManifest.xml") /of (Join-Path $root "resources.pri") /o
 if ($LASTEXITCODE) { Write-Warning "makepri failed; packaging without resources.pri (logos use their default size)." }
 
-$msix = Join-Path (Resolve-Path $OutDir).Path "WinNotch_$($msixVersion)_x64.msix"
+$msix = Join-Path (Resolve-Path $OutDir).Path "Notchling_$($msixVersion)_x64.msix"
 & $makeappx pack /d $root /p $msix /o
 if ($LASTEXITCODE) { throw "makeappx pack failed" }
 

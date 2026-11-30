@@ -7,7 +7,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Windows.Media.Control;
 
-namespace WinNotch.Media;
+namespace Notchling.Media;
 
 /// <summary>What's playing right now, as far as the notch cares.</summary>
 public sealed class NowPlaying
@@ -75,7 +75,7 @@ public sealed class MediaService
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"WinNotch: media controls unavailable: {ex.Message}");
+            System.Diagnostics.Debug.WriteLine($"Notchling: media controls unavailable: {ex.Message}");
         }
         // Events are the fast path; a gentle poll is the safety net (some apps never fire them).
         _poll = new DispatcherTimer(TimeSpan.FromSeconds(1), DispatcherPriority.Background, (_, _) => Kick(), _ui);
@@ -100,7 +100,7 @@ public sealed class MediaService
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"WinNotch: media refresh failed: {ex.Message}");
+            System.Diagnostics.Debug.WriteLine($"Notchling: media refresh failed: {ex.Message}");
         }
         finally { _refreshing = false; }
     }
@@ -195,7 +195,7 @@ public sealed class MediaService
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"WinNotch: artwork failed: {ex.Message}");
+            System.Diagnostics.Debug.WriteLine($"Notchling: artwork failed: {ex.Message}");
             return null;
         }
     }
@@ -268,7 +268,7 @@ public sealed class MediaService
 
     private static async Task Try(Func<Task> action)
     {
-        try { await action(); } catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"WinNotch: control failed: {ex.Message}"); }
+        try { await action(); } catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"Notchling: control failed: {ex.Message}"); }
     }
 
     private static string FriendlyAppName(string aumid)

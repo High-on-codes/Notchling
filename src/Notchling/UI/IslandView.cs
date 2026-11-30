@@ -4,11 +4,11 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using WinNotch.Audio;
-using WinNotch.Interop;
-using WinNotch.Media;
+using Notchling.Audio;
+using Notchling.Interop;
+using Notchling.Media;
 
-namespace WinNotch.UI;
+namespace Notchling.UI;
 
 /// <summary>
 /// The notch itself: a black island hanging from the top edge with two glowing eyes.

@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace WinNotch.Interop;
+namespace Notchling.Interop;
 
 /// <summary>Win32 calls used for the overlay window and for polled (event-free) input.</summary>
 internal static class Native
