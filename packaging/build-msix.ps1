@@ -66,7 +66,7 @@ $priConfig = Join-Path $work "priconfig.xml"
 & $makepri new /pr $priSrc /cf $priConfig /mn (Join-Path $priSrc "AppxManifest.xml") /of (Join-Path $root "resources.pri") /o
 if ($LASTEXITCODE) { Write-Warning "makepri failed; packaging without resources.pri (logos use their default size)." }
 
-$msix = Join-Path $OutDir "WinNotch_$($msixVersion)_x64.msix"
+$msix = Join-Path (Resolve-Path $OutDir).Path "WinNotch_$($msixVersion)_x64.msix"
 & $makeappx pack /d $root /p $msix /o
 if ($LASTEXITCODE) { throw "makeappx pack failed" }
 
