@@ -1,7 +1,7 @@
 using System;
 using System.Drawing;
+using System.Threading.Tasks;
 using System.Windows.Forms;
-using Microsoft.Win32;
 using WinNotch.UI;
 
 namespace WinNotch;
@@ -9,9 +9,6 @@ namespace WinNotch;
 /// <summary>Notification-area icon: the only UI besides the notch itself.</summary>
 public sealed class TrayIcon : IDisposable
 {
-    private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    private const string RunValue = "WinNotch";
-
     private readonly NotifyIcon _icon;
     private readonly NotchWindow _window;
     private readonly DemoMode _demo;
@@ -24,7 +21,7 @@ public sealed class TrayIcon : IDisposable
 
         _demoItem = new ToolStripMenuItem("Show Off Demo", null, (_, _) => { _demo.Toggle(); Sync(); });
         _hide = new ToolStripMenuItem("Hide Notch", null, (_, _) => ToggleHidden());
-        _login = new ToolStripMenuItem("Open at Login", null, (_, _) => { SetOpenAtLogin(!OpenAtLogin); Sync(); });
+        _login = new ToolStripMenuItem("Open at Login", null, async (_, _) => await ToggleLogin());
         var quitItem = new ToolStripMenuItem("Quit WinNotch", null, (_, _) => quit());
 
         var menu = new ContextMenuStrip { ShowImageMargin = false, RenderMode = ToolStripRenderMode.System };
@@ -48,27 +45,19 @@ public sealed class TrayIcon : IDisposable
         Sync();
     }
 
-    private void Sync()
+    private async Task ToggleLogin()
+    {
+        bool on = !await Startup.IsEnabledAsync();
+        var problem = await Startup.SetEnabledAsync(on);
+        if (problem != null) _icon.ShowBalloonTip(6000, "WinNotch", problem, ToolTipIcon.Info);
+        Sync();
+    }
+
+    private async void Sync()
     {
         _hide.Text = _window.IsVisible ? "Hide Notch" : "Show Notch";
-        _login.Checked = OpenAtLogin;
         _demoItem.Checked = _demo.Running;
-    }
-
-    private static bool OpenAtLogin
-    {
-        get
-        {
-            using var key = Registry.CurrentUser.OpenSubKey(RunKey);
-            return key?.GetValue(RunValue) is string;
-        }
-    }
-
-    private static void SetOpenAtLogin(bool on)
-    {
-        using var key = Registry.CurrentUser.CreateSubKey(RunKey);
-        if (on && Environment.ProcessPath is string exe) key.SetValue(RunValue, $"\"{exe}\"");
-        else key.DeleteValue(RunValue, false);
+        try { _login.Checked = await Startup.IsEnabledAsync(); } catch { }
     }
 
     private static Icon LoadIcon()
