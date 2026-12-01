@@ -90,7 +90,7 @@ internal static class Snapshots
             Shot("4-the-drop.png", "Goes wild when the beat drops");
 
             // 4) The player (normally opened by hovering).
-            Advance(t + 4.5);                                // let the post-drop hype settle
+            Advance(t + 8);                                  // let the post-drop rainbow hype settle
             island.ForcePlayer(8);
             Advance(t + 1.6);
             Advance(t + 1.5, () => island.RingCount == 0);

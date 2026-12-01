@@ -55,7 +55,12 @@ public sealed class BeatEngine
         {
             // Synthetic kick drum: a sharp transient on every beat over a steady bed.
             double p = 60 / bpm;
-            if (_clock >= _simNextBeat) _simNextBeat = _clock + p;
+            // Schedule from the previous beat, not from "now", so frame timing doesn't slow the tempo.
+            if (_clock >= _simNextBeat)
+            {
+                _simNextBeat += p;
+                if (_simNextBeat <= _clock) _simNextBeat = _clock + p; // fell far behind (e.g. first beat)
+            }
             float since = (float)(p - (_simNextBeat - _clock));
             float kick = MathF.Exp(-since * 14);
             bool building = _simDropAt is double d1 && _clock < d1 && _clock > d1 - 3;
