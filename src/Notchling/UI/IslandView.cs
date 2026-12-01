@@ -95,8 +95,51 @@ public sealed class IslandView : FrameworkElement
     private static readonly Typeface UiFontBold = new(new FontFamily("Segoe UI Variable Display, Segoe UI"), FontStyles.Normal, FontWeights.SemiBold, FontStretches.Normal);
     private static readonly Typeface SymbolFont = new(new FontFamily("Segoe UI Symbol, Segoe UI"), FontStyles.Normal, FontWeights.Bold, FontStretches.Normal);
 
+    /// <summary>A plain drawing surface; the island draws its two layers through these.</summary>
+    private sealed class Layer : FrameworkElement
+    {
+        private readonly Action<DrawingContext> _draw;
+        public Layer(Action<DrawingContext> draw) { _draw = draw; IsHitTestVisible = false; }
+        protected override void OnRender(DrawingContext dc) => _draw(dc);
+    }
+
+    private readonly Layer _glowLayer;
+    private readonly Layer _contentLayer;
+
+    protected override int VisualChildrenCount => 2;
+    protected override Visual GetVisualChild(int index) => index == 0 ? _glowLayer : _contentLayer;
+
+    protected override Size MeasureOverride(Size available)
+    {
+        _glowLayer.Measure(available);
+        _contentLayer.Measure(available);
+        return new Size(double.IsInfinity(available.Width) ? 0 : available.Width,
+                        double.IsInfinity(available.Height) ? 0 : available.Height);
+    }
+
+    protected override Size ArrangeOverride(Size final)
+    {
+        var r = new Rect(final);
+        _glowLayer.Arrange(r);
+        _contentLayer.Arrange(r);
+        return final;
+    }
+
     public IslandView(BeatEngine beat, MediaService media, VolumeService volume)
     {
+        _glowLayer = new Layer(RenderGlow)
+        {
+            Effect = new System.Windows.Media.Effects.BlurEffect
+            {
+                Radius = 22,
+                KernelType = System.Windows.Media.Effects.KernelType.Gaussian,
+                RenderingBias = System.Windows.Media.Effects.RenderingBias.Performance,
+            },
+        };
+        _contentLayer = new Layer(RenderContent);
+        AddVisualChild(_glowLayer);
+        AddVisualChild(_contentLayer);
+
         _beat = beat;
         _media = media;
         _volume = volume;
@@ -229,7 +272,8 @@ public sealed class IslandView : FrameworkElement
 
         UpdateEyes(dt, grooving);
         UpdateParticles(dt);
-        InvalidateVisual();
+        _glowLayer.InvalidateVisual();
+        _contentLayer.InvalidateVisual();
     }
 
     private bool Grooving =>
@@ -539,27 +583,38 @@ public sealed class IslandView : FrameworkElement
 
     // ---- Drawing -------------------------------------------------------------------------
 
-    protected override void OnRender(DrawingContext dc)
+    /// <summary>How brightly the halo glows right now (0 = off).</summary>
+    private double GlowIntensity
+    {
+        get
+        {
+            if (_mode == Mode.Sleep) return 0;
+            bool playing = _media.Current?.IsPlaying == true;
+            return playing ? 0.35 + _beat.Bass * 0.5 + _beat.Beat * 0.35 + _beat.DropPulse * 0.8 : (_hover ? 0.12 : 0);
+        }
+    }
+
+    /// <summary>
+    /// The halo: the pill's own shape in the glow color, softened by a real Gaussian blur on its
+    /// layer (see <see cref="_glowLayer"/>), so it breathes with the bass without banding.
+    /// </summary>
+    private void RenderGlow(DrawingContext dc)
+    {
+        double intensity = GlowIntensity;
+        if (intensity <= 0.01) return;
+        var isl = IslandRect;
+        var glow = GlowTint;
+        double grow = 3 + _beat.Bass * 5;
+        var halo = new Rect(isl.X - grow, isl.Y, isl.Width + grow * 2, isl.Height + grow);
+        dc.DrawGeometry(Brush(glow, Math.Min(0.9, intensity * 0.55)), null, Shape(halo, _r.Value + grow, 7));
+    }
+
+    private void RenderContent(DrawingContext dc)
     {
         _hits.Clear();
         var isl = IslandRect;
         var glow = GlowTint;
-        bool playing = _media.Current?.IsPlaying == true;
-
-        // Halo: stacked soft shells around the pill, breathing with the bass.
-        double intensity = playing ? 0.35 + _beat.Bass * 0.5 + _beat.Beat * 0.35 + _beat.DropPulse * 0.8 : (_hover ? 0.12 : 0);
-        if (_mode == Mode.Sleep) intensity = 0;
-        if (intensity > 0.01)
-        {
-            const int layers = 9;
-            for (int k = layers; k >= 1; k--)
-            {
-                double grow = k * 2.6;
-                double a = intensity * 0.075 * Math.Pow(1 - (k - 1) / (double)layers, 1.6);
-                var shell = new Rect(isl.X - grow, isl.Y, isl.Width + grow * 2, isl.Height + grow);
-                dc.DrawGeometry(Brush(glow, a), null, Shape(shell, _r.Value + grow, 7));
-            }
-        }
+        double intensity = GlowIntensity;
 
         // Shockwave rings on strong beats.
         foreach (var (age, strength) in _rings)

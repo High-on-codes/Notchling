@@ -15,13 +15,13 @@ namespace Notchling;
 /// <summary>
 /// <c>Notchling.exe --snapshots &lt;folder&gt;</c> plays the demo in simulated time and saves Store
 /// screenshots. These are real renders of <see cref="IslandView"/> (the same drawing code the app
-/// uses), composited at the top of a 1920×1080 desktop at 200% scale, like a 4K screen.
+/// uses), shown zoomed to 300% at the top of a 1920×1080 frame so the notch reads well in the Store.
 /// No window is shown, so this also works on a headless build machine.
 /// </summary>
 internal static class Snapshots
 {
     private const int ScreenW = 1920, ScreenH = 1080;
-    private const double Scale = 2.0;
+    private const double Scale = 3.0;
 
     public static int Run(string folder)
     {
@@ -31,7 +31,7 @@ internal static class Snapshots
             var capture = new AudioCapture();              // never started: the demo beat is simulated
             var beat = new BeatEngine(capture);
             var media = new MediaService(Dispatcher.CurrentDispatcher);
-            var island = new IslandView(beat, media, new VolumeService());
+            var island = new IslandView(beat, media, new VolumeService { Override = 0.62f });
             island.Width = NotchWindow.CanvasWidth;
             island.Height = NotchWindow.CanvasHeight;
             island.Measure(new Size(island.Width, island.Height));
@@ -86,7 +86,7 @@ internal static class Snapshots
             beat.SimulateDrop(3);
             int drops = beat.DropCount;
             Advance(t + 8, () => beat.DropCount > drops);
-            Advance(t + 0.28);
+            Advance(t + 0.55);
             Shot("4-the-drop.png", "Goes wild when the beat drops");
 
             // 4) The player (normally opened by hovering).
@@ -106,7 +106,7 @@ internal static class Snapshots
 
     private static BitmapSource Compose(IslandView island, ImageSource wallpaper, string caption)
     {
-        // The notch at 200% (like a 4K display), flush with the top edge, centered.
+        // The notch zoomed to 300%, flush with the top edge, centered.
         var notch = new RenderTargetBitmap((int)(island.Width * Scale), (int)(island.Height * Scale),
             96 * Scale, 96 * Scale, PixelFormats.Pbgra32);
         notch.Render(island);
