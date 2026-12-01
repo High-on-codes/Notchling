@@ -167,6 +167,9 @@ public sealed class IslandView : FrameworkElement
 
     public void ForcePlayer(double seconds) => _forcePlayerUntil = _t + seconds;
 
+    /// <summary>Shockwave rings currently on screen (screenshots wait for zero).</summary>
+    internal int RingCount => _rings.Count;
+
     /// <summary>Mouse wheel over the notch: nudge the system volume.</summary>
     public void Wheel(int delta)
     {

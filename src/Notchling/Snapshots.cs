@@ -79,7 +79,7 @@ internal static class Snapshots
             Advance(t + 4.5);
             int start = beat.BeatCount;
             Advance(t + 4, () => beat.BeatCount > start && beat.BeatCount % 4 == 0);
-            Advance(t + 0.35);
+            Advance(t + 0.75, () => island.RingCount == 0);
             Shot("3-vibing.png", "Grooves to every beat");
 
             // 3) The drop: quiet build-up, then wide eyes, notes and confetti.
@@ -90,9 +90,10 @@ internal static class Snapshots
             Shot("4-the-drop.png", "Goes wild when the beat drops");
 
             // 4) The player (normally opened by hovering).
-            Advance(t + 3);
+            Advance(t + 4.5);                                // let the post-drop hype settle
             island.ForcePlayer(8);
             Advance(t + 1.6);
+            Advance(t + 1.5, () => island.RingCount == 0);
             Shot("5-player.png", "Hover for the player: seek, skip, play/pause and volume");
 
             return shots.Count == 5 ? 0 : 1;

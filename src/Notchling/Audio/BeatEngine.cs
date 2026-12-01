@@ -111,8 +111,10 @@ public sealed class BeatEngine
             {
                 _intervals.Add(sinceBeat);
                 if (_intervals.Count > 10) _intervals.RemoveAt(0);
+                // Trimmed mean (middle half): robust like a median, but doesn't snap to whole frames.
                 var sorted = _intervals.OrderBy(x => x).ToList();
-                Period = sorted[sorted.Count / 2];
+                int drop = sorted.Count / 4;
+                Period = sorted.Skip(drop).Take(Math.Max(1, sorted.Count - 2 * drop)).Average();
             }
             BeatStrength = Math.Clamp((Bass - _bassAvg) / MathF.Max(0.05f, _bassAvg), 0, 3);
             _lastBeat = _clock;
