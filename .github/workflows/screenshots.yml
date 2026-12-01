@@ -1,0 +1,42 @@
+name: Store screenshots
+
+# Renders the Microsoft Store screenshots on Windows (no Windows PC needed):
+# Notchling.exe --snapshots plays the demo offscreen and saves 1920x1080 PNGs.
+# Run it from the Actions tab (or it runs when the drawing code changes), then download
+# the "store-screenshots" artifact.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/Notchling/UI/**"
+      - "src/Notchling/Snapshots.cs"
+      - "src/Notchling/DemoMode.cs"
+      - ".github/workflows/screenshots.yml"
+
+jobs:
+  screenshots:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build
+        run: dotnet build src/Notchling/Notchling.csproj -c Release
+
+      - name: Render screenshots
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem src/Notchling/bin/Release -Recurse -Filter Notchling.exe | Select-Object -First 1
+          $p = Start-Process -FilePath $exe.FullName -ArgumentList '--snapshots', "$PWD\screenshots" -Wait -PassThru -NoNewWindow
+          Get-ChildItem screenshots | Format-Table Name, Length
+          if ($p.ExitCode -ne 0) { throw "snapshot mode exited with $($p.ExitCode)" }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-screenshots
+          path: screenshots/*.png

@@ -40,20 +40,7 @@ public sealed class DemoMode
     public void Start()
     {
         Stop();
-        var art = MakeArtwork();
-        var np = new NowPlaying
-        {
-            Title = "Neon Afterglow",
-            Artist = "Notchling · Demo Mix",
-            AppName = "Demo",
-            IsPlaying = true,
-            Duration = TimeSpan.FromSeconds(214),
-            PositionAtStamp = TimeSpan.FromSeconds(41),
-            Stamp = DateTimeOffset.Now,
-            Artwork = art,
-            Tint = ArtColor.GlowColor(art),
-            CanSeek = true,
-        };
+        var np = CreateTrack("Notchling · Demo Mix", "Demo", 41);
         _media.Demo = np;
         _beat.SimulatedBpm = 124;
         _beat.ResetListening();
@@ -85,6 +72,25 @@ public sealed class DemoMode
             _media.Demo = null;
             _beat.SimulatedBpm = null;
         }
+    }
+
+    /// <summary>The fake track the demo (and the Store screenshots) play.</summary>
+    public static NowPlaying CreateTrack(string artist, string appName, double positionSeconds)
+    {
+        var art = MakeArtwork();
+        return new NowPlaying
+        {
+            Title = "Neon Afterglow",
+            Artist = artist,
+            AppName = appName,
+            IsPlaying = true,
+            Duration = TimeSpan.FromSeconds(214),
+            PositionAtStamp = TimeSpan.FromSeconds(positionSeconds),
+            Stamp = DateTimeOffset.Now,
+            Artwork = art,
+            Tint = ArtColor.GlowColor(art),
+            CanSeek = true,
+        };
     }
 
     /// <summary>A synthwave-ish cover drawn on the fly: sunset gradient, sun, grid.</summary>

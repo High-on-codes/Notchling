@@ -10,8 +10,15 @@ namespace Notchling;
 public static class Program
 {
     [STAThread]
-    public static void Main()
+    public static void Main(string[] args)
     {
+        // Store screenshots: render the real notch offscreen to PNGs, then exit.
+        if (args.Length >= 2 && args[0] == "--snapshots")
+        {
+            Environment.ExitCode = Snapshots.Run(args[1]);
+            return;
+        }
+
         // One notch is plenty.
         using var mutex = new Mutex(true, @"Local\Notchling.SingleInstance", out bool first);
         if (!first) return;
