@@ -48,12 +48,15 @@ No accounts, no tracking, no network connections
 
 ## Search terms (up to 7)
 notch
-dynamic island
 music visualizer
-spotify
 now playing
 desktop widget
 media controls
+beat visualizer
+album art
+
+(Don't use other products' names here, e.g. "dynamic island" or "spotify". Store policy 10.1.3
+rejects keywords that are titles of products you don't publish.)
 
 ## Privacy policy URL
 https://github.com/High-on-codes/Notchling/blob/main/PRIVACY.md
